@@ -5133,14 +5133,12 @@ let currentMode = 'PADRAO';
 function isPoolMode(m) { m = m || currentMode; return m === 'KIDS' || m === 'MUSICA'; }
 function poolMatch(v, m) { m = m || currentMode; return m === 'MUSICA' ? v.musica === true : v.kids === true; }
 
-// When enabled, random video selection is explicitly weighted by show size:
-// a show with more eligible `show_name` rows gets proportionally more chances.
-// We choose a show with weight = its eligible row count, then choose one of
-// that show's videos. This is equivalent to a flat per-video lottery, but it
-// keeps the intended show-frequency rule explicit and stable if selection is
-// later changed to work from distinct shows instead of individual rows.
+// When enabled, each distinct show_name gets exactly one entry in the first
+// lottery, regardless of how many eligible videos it contains. After choosing
+// a show uniformly, choose one of that show's eligible videos uniformly.
+// This prevents a show with 1,000 rows from getting 1,000x the show-level chance.
 const morerandomselection = true;
-function pickRandomByShowFrequency(items, getVideo) {
+function pickRandomByShowName(items, getVideo) {
   if (!Array.isArray(items) || items.length === 0) return undefined;
   if (!morerandomselection || items.length === 1) {
     return items[Math.floor(Math.random() * items.length)];
@@ -5151,24 +5149,22 @@ function pickRandomByShowFrequency(items, getVideo) {
     let video;
     try { video = getVideo ? getVideo(item) : item; } catch (e) { video = null; }
     const rawName = video && typeof video.show_name === 'string' ? video.show_name.trim() : '';
-    // Missing show names remain independent rows; they are never all merged
-    // into one artificial "unknown show" bucket.
+    // Missing names remain separate singleton groups instead of being merged
+    // into one large unnamed bucket that would distort the show-level lottery.
     const key = rawName
       ? 'show:' + rawName.normalize('NFC').toLocaleLowerCase('pt-BR')
-      : 'row:' + index;
+      : 'unnamed-row:' + index;
     let group = groups.get(key);
     if (!group) { group = []; groups.set(key, group); }
     group.push(item);
   });
 
-  let remainingWeight = items.length;
-  let draw = Math.random() * remainingWeight;
-  for (const group of groups.values()) {
-    draw -= group.length;
-    if (draw < 0) return group[Math.floor(Math.random() * group.length)];
-  }
-  // Floating-point safety fallback.
-  return items[items.length - 1];
+  // Stage 1: all distinct show names have the same probability.
+  const distinctGroups = Array.from(groups.values());
+  const chosenGroup = distinctGroups[Math.floor(Math.random() * distinctGroups.length)];
+
+  // Stage 2: choose an eligible video uniformly within the chosen show.
+  return chosenGroup[Math.floor(Math.random() * chosenGroup.length)];
 }
 
 const DAY_CODES = ['DOM','SEG','TER','QUA','QUI','SEX','SAB'];
@@ -5243,7 +5239,7 @@ function sorteiaDoCanal(chIdx, exclIdx) {
       cand = [melhor];
     }
   }
-  const v = pickRandomByShowFrequency(cand, (video) => video);
+  const v = pickRandomByShowName(cand, (video) => video);
   if (v) vistoMarca(chIdx, v.id);
   return v;
 }
@@ -5290,7 +5286,7 @@ function pickRandomKidsVideo(opts) {
   if (candidates.length === 0) return null;
   const fresh = candidates.filter((c) => !poolRecent.includes(c.id));
   if (fresh.length) candidates = fresh;
-  const pick = pickRandomByShowFrequency(candidates, (candidate) => {
+  const pick = pickRandomByShowName(candidates, (candidate) => {
     const channel = CHANNELS[candidate.chIdx];
     return channel && channel.videos && channel.videos[candidate.vIdx];
   });
@@ -6881,7 +6877,7 @@ function prePlan() {
     v = ch.videos[st.videoIndex];
   }
   if (!v) {
-    v = pickRandomByShowFrequency(elig, (video) => video);
+    v = pickRandomByShowName(elig, (video) => video);
     st.videoIndex = ch.videos.indexOf(v);
     st.startOffset = randomStartTime(v && v.id);
     st.startWallTime = Date.now();
