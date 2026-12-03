@@ -18,19 +18,13 @@ Assim, este projeto não se limita a reproduzir uma lista antiga: ele também fu
 
 ## Como executar localmente
 
-O projeto pode ser executado diretamente no próprio computador, sem precisar acessar uma hospedagem. Basta baixar o arquivo **`index-offline.html`** e abri-lo em um navegador.
-
-Essa versão foi preparada para permitir a consulta local da interface e do catálogo, mantendo a experiência acessível mesmo quando o site original não estiver disponível.
-
-A reprodução dos vídeos, entretanto, depende de eles continuarem acessíveis no YouTube e de uma conexão com a internet.
+O projeto pode ser executado diretamente no próprio computador, sem precisar acessar uma hospedagem. Basta clicar em "Baixar esse site", que baixará um arquivo chamado **`canal90tv.html`** e abri-lo em um navegador. Essa versão foi preparada para permitir a consulta local da interface e do catálogo, mantendo a experiência acessível mesmo quando o site original não estiver disponível. A reprodução dos vídeos, entretanto, depende de eles continuarem acessíveis no YouTube e de uma conexão com a internet.
 
 ## Sobre o conteúdo e os direitos autorais
 
 Este é um projeto independente, sem vínculo, afiliação, parceria ou autorização do Canal 90 ou de seus responsáveis. A iniciativa é uma homenagem à ideia original e uma tentativa de preservar e tornar acessível sua estrutura histórica.
 
-O projeto não hospeda nem distribui os arquivos de vídeo. O catálogo contém links que direcionam para vídeos disponibilizados no YouTube, plataforma que mantém seus próprios mecanismos para denúncias e solicitações de remoção de conteúdo protegido por direitos autorais.
-
-Caso algum titular de direitos ou responsável pelo conteúdo se sinta incomodado com a presença de determinado link, poderá utilizar os mecanismos oficiais do YouTube para solicitar a análise e, quando aplicável, a remoção do vídeo. O projeto respeitará solicitações legítimas relacionadas ao conteúdo referenciado.
+O projeto não hospeda nem distribui os arquivos de vídeo. O catálogo contém links que direcionam para vídeos disponibilizados no YouTube, plataforma que mantém seus próprios mecanismos para denúncias e solicitações de remoção de conteúdo protegido por direitos autorais. Caso algum titular de direitos ou responsável pelo conteúdo se sinta incomodado com a presença de determinado link, poderá utilizar os mecanismos oficiais do YouTube para solicitar a análise e, quando aplicável, a remoção do vídeo. O projeto respeitará solicitações legítimas relacionadas ao conteúdo referenciado.
 
 ## Sobre a versão reconstruída
 
