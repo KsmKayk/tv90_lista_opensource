@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/notafunnyguysudo/tv90_lista_opensource/refs/heads/main/cover.png" alt="TV90 — reconstrução independente" width="500">
+</p>
+
 # TV90 — reconstrução independente
 
 ## Sobre o projeto
