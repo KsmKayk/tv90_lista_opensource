@@ -47,6 +47,16 @@ O controle tem liga/desliga, canal +/−, volume +/−, mudo, teclado numérico,
 
 Configuração opcional por variáveis de ambiente: `PORT` (padrão `8090`), `SITE_DIR` (pasta do site, padrão a pasta do repositório) e `DATA_FILE` (onde ficam salvas as TVs pareadas, padrão `servidor/data/salas.json`).
 
+### Com Docker
+
+Para rodar num servidor caseiro (ou em qualquer máquina com [Docker](https://docs.docker.com/get-docker/)) sem instalar o Node.js:
+
+```sh
+docker compose up -d --build
+```
+
+O site fica em `http://IP-DO-COMPUTADOR:8090`. Para usar outra porta, troque o lado esquerdo de `"8090:8090"` no `docker-compose.yml`. As TVs pareadas ficam no volume `tv90-dados`, então o código de cada TV continua o mesmo depois de reiniciar o container. Para atualizar depois de um `git pull`, rode o mesmo comando de novo.
+
 ## Sobre o conteúdo e os direitos autorais
 
 Este é um projeto independente, sem vínculo, afiliação, parceria ou autorização do Canal 90 ou de seus responsáveis. A iniciativa é uma homenagem à ideia original e uma tentativa de preservar e tornar acessível sua estrutura histórica.
